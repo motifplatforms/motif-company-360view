@@ -190,15 +190,15 @@
       "source_version": "2026-11-23",
       "source_sha256": "87f96100c1f04823a1de7cd3919f387ced111338edb539ad57e5df4f7c03592e",
       "method_sha256": "0b0c22bb2d48c11410b4fdebbd7e09865908755977a5854b415a9d9c64e0afa7",
-      "converted_sha256": "deb0da64b835dbb65804f186194034cf9bb3867823ca06bb855b86e7142daec2",
+      "converted_sha256": "99b765d894558bdff717383aec96f03b8f7e6038ed82d187de176542ed8d64b7",
       "generic_lines": 5,
       "files_carried": [
         "scripts/check_orange.py",
         "scripts/requirements.txt"
       ],
       "files_sha256": {
-        "scripts/check_orange.py": "3fe607c5d65d6193496a0198244c020de52650b59fc4853a275b79b641ae25cd",
-        "scripts/requirements.txt": "bd40eda53e59d385318bc779c4a188e178a2a8dd2be936c5c8821a4fc3d20260"
+        "scripts/check_orange.py": "2863b93e2cad7a33c8ccc9d5d83750d7d1e3638c5dbd2f6bd578c6f76b00a2a4",
+        "scripts/requirements.txt": "fe1ba0107159ae1340443e76b54fbbdf8b8b4fb329f5b2827e4f9aac727cacbe"
       },
       "files_dropped": [
         "agents/openai.yaml"

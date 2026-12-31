@@ -1,6 +1,6 @@
 # Company 360 skills
 
-Version 2026.11.23. 15 skills for conducting 360 research on companies, from https://github.com/motifplatforms/motif-company-360view.
+Version 2026.11.23+1. 15 skills for conducting 360 research on companies, from https://github.com/motifplatforms/motif-company-360view.
 Each skill below starts with its own title and a "Use this when" line.
 
 ---

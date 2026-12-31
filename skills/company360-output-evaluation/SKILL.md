@@ -47,4 +47,4 @@ For every new or materially edited project deliverable, include one visible meta
 - No search recipes ship with this skill (no queries, engines or stop rules). Record search terms, sources checked and access results as the handoff section asks.
 - Related skills in this set: company360-logic-challenge (challenge log this skill reads).
 - Motif output-QA and grader standards map to the Claude skills motif-output-qa and motif-grader where they are installed.
-- Orange title check: `pip install -r scripts/requirements.txt`, then `python scripts/check_orange.py <rendered.pdf>`. Exit code 1 blocks release. The script is unchanged; PyMuPDF prints a deprecation warning for `import fitz`, which does not affect the result.
+- Orange title check: `pip install -r scripts/requirements.txt`, then `python scripts/check_orange.py <rendered.pdf>`. Exit code 1 blocks release. The script is the source's, except that it reads the page image without Pillow; PyMuPDF prints a deprecation warning for `import fitz`, which does not affect the result.
