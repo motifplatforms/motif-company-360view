@@ -2,7 +2,6 @@
 import argparse,sys
 from pathlib import Path
 import fitz
-from PIL import Image
 import numpy as np
 
 def check(path):
@@ -11,7 +10,7 @@ def check(path):
         page=pdf[0]
         if not page.get_text().strip(): return False, 'title page has no extractable text; manual review required'
         pix=page.get_pixmap(matrix=fitz.Matrix(2,2),colorspace=fitz.csRGB,alpha=False)
-        a=np.asarray(Image.frombytes('RGB',(pix.width,pix.height),pix.samples)).astype('int16')
+        a=np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.stride)[:,:pix.width*3].reshape(pix.height,pix.width,3).astype('int16')
         mask=(np.abs(a[:int(pix.height*.58)]-[255,91,31]).max(axis=2)<=36)
         minimum=max(120,int(pix.width*.2))
         for y in np.flatnonzero(mask.sum(axis=1)>=minimum):

@@ -45,9 +45,19 @@ EXIT_REWRITE = 7
 SRC_RE = re.compile(r"^motif-(?P<topic>[a-z0-9-]+?)-(?P<ver>\d{4}-\d{2}-\d{2})$")
 NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
 
-# Pinned and tested on 2026-11-23 (check_orange.py: PASS on a PDF with the orange rule, BLOCK without).
+# Pinned and tested on 2026-12-31 (check_orange.py: PASS on a PDF with the orange rule, BLOCK without).
 PINNED = {
-    "check_orange.py": ["PyMuPDF==1.28.2", "Pillow==13.0.0", "numpy==2.5.5"],
+    "check_orange.py": ["PyMuPDF==1.28.2", "numpy==2.5.5"],
+}
+
+# Exact-text edits to a carried script, as (source text, replacement). check_orange.py used Pillow only to
+# turn an RGB page image into an array; every Pillow up to 13.0.0 has an open advisory with no fixed release.
+SCRIPT_EDITS = {
+    "check_orange.py": [
+        ("from PIL import Image\n", ""),
+        ("a=np.asarray(Image.frombytes('RGB',(pix.width,pix.height),pix.samples)).astype('int16')",
+         "a=np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.stride)[:,:pix.width*3].reshape(pix.height,pix.width,3).astype('int16')"),
+    ],
 }
 
 # Sibling links, taken from what each skill's own method text or the source TECH spec says it depends on.
@@ -72,7 +82,7 @@ RELATED = {
 EXTRA_NOTES = {
     "output-evaluation": [
         "Motif output-QA and grader standards map to the Claude skills motif-output-qa and motif-grader where they are installed.",
-        "Orange title check: `pip install -r scripts/requirements.txt`, then `python scripts/check_orange.py <rendered.pdf>`. Exit code 1 blocks release. The script is unchanged; PyMuPDF prints a deprecation warning for `import fitz`, which does not affect the result.",
+        "Orange title check: `pip install -r scripts/requirements.txt`, then `python scripts/check_orange.py <rendered.pdf>`. Exit code 1 blocks release. The script is the source's, except that it reads the page image without Pillow; PyMuPDF prints a deprecation warning for `import fitz`, which does not affect the result.",
     ],
     "weekly-tools-review": [
         "The dated installed-skill inventory for this set is conversion-manifest.json and versions.json at the repository root.",
@@ -82,6 +92,21 @@ EXTRA_NOTES = {
 
 def die(msg):
     sys.exit(f"STOP: {msg}")
+
+
+def edit_script(filename, data):
+    """Apply SCRIPT_EDITS. A source that already dropped Pillow passes through untouched."""
+    edits = SCRIPT_EDITS.get(filename)
+    if not edits:
+        return data
+    text = data.decode("utf-8")
+    if "PIL" not in text:
+        return data
+    for old, new in edits:
+        if text.count(old) != 1:
+            die(f"{filename}: the source text of an edit in SCRIPT_EDITS changed; review it")
+        text = text.replace(old, new)
+    return text.encode("utf-8")
 
 
 def parse_frontmatter(text):
@@ -229,6 +254,7 @@ def main(zip_path, out_dir, rewrite_report=None):
             if rel_path.startswith("agents/"):
                 dropped.append(rel_path)
                 continue
+            data = edit_script(PurePosixPath(rel_path).name, data)
             extra_files[rel_path] = data
             carried.append(rel_path)
             pins = PINNED.get(Path(rel_path).name)

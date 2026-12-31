@@ -23,5 +23,16 @@
     ],
     "removed": [],
     "changed": []
+  },
+  {
+    "plugin_version": "2026.11.23+1",
+    "source_version": "2026-11-23",
+    "bundle_sha256": "7ec68ea58abf20671df63ec5b784e3f90cfa32014b1c67ffc25754e4f696ac1f",
+    "recorded_utc": "2026-12-31T01:45:00Z",
+    "added": [],
+    "removed": [],
+    "changed": [
+      "company360-output-evaluation"
+    ]
   }
 ]

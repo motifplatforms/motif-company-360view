@@ -1,3 +1,2 @@
 PyMuPDF==1.28.2
-Pillow==13.0.0
 numpy==2.5.5
